@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GYM EL VDD | Gimnasio</title>
+  <meta name="description" content="Gimnasio con zona de pesas, cardio, clases grupales y entrenamiento personalizado. Revisa horarios, clases y planes." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GYM EL VDD | Gimnasio" />
+  <meta property="og:description" content="Pesas, cardio y clases grupales. Revisa horarios, clases y planes." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="logo" href="#inicio" aria-label="Ir al inicio">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12" /></svg>
+        </span>
+        <span data-gym="nombre">GYM EL VDD</span>
+      </a>
+
+      <nav class="nav" id="menu" aria-label="Menú principal" data-nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#clases">Clases</a>
+        <a href="#planes">Planes</a>
+        <a href="#imc">Calcula tu IMC</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="#contacto" data-wa="quiero agendar una clase de prueba.">Clase de prueba</a>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ===================== PORTADA ===================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="hero-word" data-gym="nombreCorto">VDD</span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status-pill" data-status>
+            <span class="status-dot"></span>
+            <span data-status-text>Horario de atención</span>
+          </p>
+          <h1 class="hero-title" id="hero-title" data-eslogan>Entrena fuerte.<br /><span class="accent">Vive mejor.</span></h1>
+          <p class="hero-lead" data-gym="descripcion">Pesas, cardio y clases grupales con entrenadores que te acompañan desde el primer día.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#contacto" data-wa="quiero agendar una clase de prueba.">Agenda tu clase de prueba</a>
+            <a class="btn btn-ghost btn-lg" href="#planes">Ver planes y precios</a>
+          </div>
+          <ul class="hero-facts" data-hero-facts></ul>
+        </div>
+
+        <aside class="today-card" aria-labelledby="today-title">
+          <div class="today-head">
+            <h2 id="today-title">Hoy en el gym</h2>
+            <span class="today-day" data-today-day></span>
+          </div>
+          <ul class="today-list" data-today-list></ul>
+          <a class="today-link" href="#clases">
+            Ver horario completo
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Franja animada -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker">
+        <div class="ticker-track">
+          <span>Fuerza</span><span>Disciplina</span><span>Constancia</span><span>Resultados</span><span>Energía</span><span>Comunidad</span>
+          <span>Fuerza</span><span>Disciplina</span><span>Constancia</span><span>Resultados</span><span>Energía</span><span>Comunidad</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SERVICIOS ===================== -->
+    <section class="section" id="servicios" aria-labelledby="servicios-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Servicios</p>
+          <h2 class="section-title" id="servicios-title">Todo para tu progreso, en un solo lugar</h2>
+          <p>Equipamiento, guía profesional y un ambiente que te dan ganas de volver cada día.</p>
+        </header>
+        <div class="services-grid" data-servicios></div>
+      </div>
+    </section>
+
+    <!-- ===================== CLASES ===================== -->
+    <section class="section section-alt" id="clases" aria-labelledby="clases-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Clases grupales</p>
+          <h2 class="section-title" id="clases-title">Horario de clases</h2>
+          <p>Elige el día y encuentra tu clase. Los cupos son limitados: reserva con un toque.</p>
+        </header>
+        <div class="day-tabs reveal" role="tablist" aria-label="Días de la semana" data-day-tabs></div>
+        <div class="class-list" id="panel-clases" role="tabpanel" data-class-list></div>
+      </div>
+    </section>
+
+    <!-- ===================== PLANES ===================== -->
+    <section class="section" id="planes" aria-labelledby="planes-title">
+      <div class="container">
+        <header class="section-head center reveal">
+          <p class="kicker">Planes</p>
+          <h2 class="section-title" id="planes-title">Elige tu plan y empieza hoy</h2>
+          <p>Precios claros, sin letra chica. Todos los planes incluyen la guía de nuestros entrenadores en sala.</p>
+        </header>
+        <div class="plans-grid" data-planes></div>
+        <p class="plans-note reveal">¿No sabes cuál elegir? <a href="#contacto" data-wa="quiero ayuda para elegir un plan.">Escríbenos y te ayudamos</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===================== IMC ===================== -->
+    <section class="section section-alt" id="imc" aria-labelledby="imc-title">
+      <div class="container imc-grid">
+        <div class="imc-copy reveal">
+          <p class="kicker">Herramienta gratis</p>
+          <h2 class="section-title" id="imc-title">Calcula tu IMC</h2>
+          <p class="imc-intro">El índice de masa corporal es una referencia rápida para conocer tu punto de partida. En el gym lo complementamos con una evaluación completa.</p>
+          <ul class="check-list">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Conoce tu punto de partida</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Fija una meta realista</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Mide tu avance mes a mes</li>
+          </ul>
+        </div>
+
+        <form class="card imc-card reveal" data-imc novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="imc-peso">Peso (kg)</label>
+              <input id="imc-peso" name="peso" type="number" inputmode="decimal" min="20" max="350" step="0.1" placeholder="70" required />
+            </div>
+            <div class="field">
+              <label for="imc-altura">Altura (cm)</label>
+              <input id="imc-altura" name="altura" type="number" inputmode="decimal" min="100" max="250" step="0.5" placeholder="170" required />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Calcular mi IMC</button>
+          <p class="form-status is-error" data-imc-error role="alert" hidden></p>
+
+          <div class="imc-result" data-imc-result aria-live="polite" hidden>
+            <div class="imc-top">
+              <p class="imc-value"><span data-imc-value>0</span><small>IMC</small></p>
+              <p class="imc-label" data-imc-label></p>
+            </div>
+            <div class="imc-scale" aria-hidden="true"><span class="imc-marker" data-imc-marker></span></div>
+            <div class="imc-ticks" aria-hidden="true">
+              <span style="left: 14%">18.5</span><span style="left: 40%">25</span><span style="left: 60%">30</span>
+            </div>
+            <p class="imc-tip" data-imc-tip></p>
+          </div>
+          <p class="fine-print">El IMC es una referencia general y no reemplaza la evaluación de un profesional de salud.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== PREGUNTAS ===================== -->
+    <section class="section" id="preguntas" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <header class="section-head center reveal">
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2 class="section-title" id="faq-title">Resolvemos tus dudas</h2>
+        </header>
+        <div class="faq-list reveal" data-faq></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="section section-alt" id="contacto" aria-labelledby="contacto-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Contacto</p>
+          <h2 class="section-title" id="contacto-title">Ven a conocernos</h2>
+          <p>Escríbenos, llámanos o pasa directo. Te mostramos el gym sin compromiso.</p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <ul class="info-list" data-contact-info hidden></ul>
+            <div class="card hours-card">
+              <h3>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                Horario de atención
+              </h3>
+              <ul class="hours-list" data-hours-list></ul>
+            </div>
+            <div class="socials" data-socials hidden></div>
+          </div>
+
+          <form class="card contact-form reveal" data-contact-form novalidate>
+            <h3>Déjanos tu consulta</h3>
+            <div class="field">
+              <label for="cf-nombre">Nombre</label>
+              <input id="cf-nombre" name="nombre" type="text" autocomplete="name" placeholder="¿Cómo te llamas?" required />
+            </div>
+            <div class="field">
+              <label for="cf-interes">Me interesa</label>
+              <select id="cf-interes" name="interes" data-interes>
+                <option value="">Elige una opción</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cf-mensaje">Mensaje <span class="optional">(opcional)</span></label>
+              <textarea id="cf-mensaje" name="mensaje" rows="4" placeholder="Cuéntanos tu objetivo o tu duda"></textarea>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Enviar consulta</button>
+            <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="map reveal" data-map hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="logo" href="#inicio" aria-label="Ir al inicio">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12" /></svg>
+          </span>
+          <span data-gym="nombre">GYM EL VDD</span>
+        </a>
+        <p data-gym="eslogan">Entrena fuerte. Vive mejor.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Enlaces del pie de página">
+        <a href="#servicios">Servicios</a>
+        <a href="#clases">Clases</a>
+        <a href="#planes">Planes</a>
+        <a href="#imc">IMC</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="socials" data-socials hidden></div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year></span> <span data-gym="nombre">GYM EL VDD</span>. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="#contacto" data-wa="quiero más información." data-wa-float aria-label="Escríbenos por WhatsApp" hidden>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z" /></svg>
+  </a>
+</body>
+</html>
